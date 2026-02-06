@@ -1,0 +1,19 @@
+using Mutagen.Bethesda.Synthesis.Settings;
+
+namespace SynthesisErrorTests;
+
+public enum ErrorType
+{
+    AccessDenied,
+    CompressionFailure,
+    Mo2BuildError,
+    ReferencedModMissing,
+    TooManyMasters,
+}
+
+public class Settings
+{
+    [SynthesisSettingName("Error Type")]
+    [SynthesisTooltip("Which error scenario to trigger when running the patcher")]
+    public ErrorType ErrorType = ErrorType.AccessDenied;
+}

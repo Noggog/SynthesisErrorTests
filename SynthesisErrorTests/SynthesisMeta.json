@@ -1,0 +1,11 @@
+{
+  "Nickname": "SynthesisErrorTests",
+  "Visibility": "Excluded",
+  "OneLineDescription": "",
+  "LongDescription": "",
+  "PreferredAutoVersioning": "Default",
+  "RequiredMods": [],
+  "TargetedReleases": [
+    "SkyrimSE"
+  ]
+}
