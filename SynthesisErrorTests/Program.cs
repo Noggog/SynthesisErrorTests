@@ -34,6 +34,9 @@ public class Program
             case ErrorType.CompressionFailure:
                 RunCompressionFailure();
                 break;
+            case ErrorType.LibraryVersionMismatch:
+                RunLibraryVersionMismatch();
+                break;
             case ErrorType.Mo2BuildError:
                 RunMo2BuildError();
                 break;
@@ -57,6 +60,11 @@ public class Program
     private static void RunCompressionFailure()
     {
         throw new ZlibException("Bad state (unknown compression method (0x0B))");
+    }
+
+    private static void RunLibraryVersionMismatch()
+    {
+        throw new MissingMethodException("Method not found: 'Void Mutagen.Bethesda.Plugins.Utility.RecordTypeInfoCacheReader..ctor(System.Func`1<Mutagen.Bethesda.Plugins.Binary.Streams.IMutagenReadStream>)'.");
     }
 
     private static void RunMo2BuildError()
@@ -88,5 +96,10 @@ public class Program
                 overrideNpc.EditorID = $"{overrideNpc.EditorID}_Patched";
             }
         }
+    }
+
+    private void DoesNotCompile()
+    {
+        something that doesn't compile
     }
 }
