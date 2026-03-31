@@ -37,6 +37,9 @@ public class Program
             case ErrorType.CscCrash:
                 RunCscCrash();
                 break;
+            case ErrorType.DotNetRuntimeMissing:
+                RunDotNetRuntimeMissing();
+                break;
             case ErrorType.LibraryVersionMismatch:
                 RunLibraryVersionMismatch();
                 break;
@@ -68,6 +71,18 @@ public class Program
     private static void RunCscCrash()
     {
         throw new Exception("error MSB6006: \"csc.exe\" exited with code -1073741819.");
+    }
+
+    private static void RunDotNetRuntimeMissing()
+    {
+        throw new Exception(
+            "You must install or update .NET to run this application.\n\n" +
+            "App: C:\\Users\\Test\\AppData\\Local\\Temp\\Synthesis\\Runner\\TestPatcher\\bin\\Release\\net9.0\\win-x64\\TestPatcher.dll\n" +
+            "Architecture: x64\n" +
+            "Framework: 'Microsoft.NETCore.App', version '9.0.0' (x64)\n" +
+            ".NET location: C:\\Program Files\\dotnet\\\n\n" +
+            "The following frameworks were found:\n" +
+            "  10.0.5 at [C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App]");
     }
 
     private static void RunLibraryVersionMismatch()

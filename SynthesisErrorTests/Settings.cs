@@ -7,6 +7,7 @@ public enum ErrorType
     AccessDenied,
     CompressionFailure,
     CscCrash,
+    DotNetRuntimeMissing,
     LibraryVersionMismatch,
     Mo2BuildError,
     ReferencedModMissing,
