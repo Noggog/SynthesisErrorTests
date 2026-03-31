@@ -6,6 +6,7 @@ public enum ErrorType
 {
     AccessDenied,
     CompressionFailure,
+    CscCrash,
     LibraryVersionMismatch,
     Mo2BuildError,
     ReferencedModMissing,

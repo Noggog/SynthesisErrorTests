@@ -34,6 +34,9 @@ public class Program
             case ErrorType.CompressionFailure:
                 RunCompressionFailure();
                 break;
+            case ErrorType.CscCrash:
+                RunCscCrash();
+                break;
             case ErrorType.LibraryVersionMismatch:
                 RunLibraryVersionMismatch();
                 break;
@@ -60,6 +63,11 @@ public class Program
     private static void RunCompressionFailure()
     {
         throw new ZlibException("Bad state (unknown compression method (0x0B))");
+    }
+
+    private static void RunCscCrash()
+    {
+        throw new Exception("error MSB6006: \"csc.exe\" exited with code -1073741819.");
     }
 
     private static void RunLibraryVersionMismatch()
