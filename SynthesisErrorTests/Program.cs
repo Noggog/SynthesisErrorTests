@@ -46,6 +46,9 @@ public class Program
             case ErrorType.Mo2BuildError:
                 RunMo2BuildError();
                 break;
+            case ErrorType.Mo2InsideMo2Folder:
+                RunMo2InsideMo2Folder();
+                break;
             case ErrorType.ReferencedModMissing:
                 RunReferencedModMissing(state);
                 break;
@@ -94,6 +97,14 @@ public class Program
     {
         throw new IOException(
             "Build blocked: Running inside MO2 with BlockBuildingWithinMo2 setting enabled");
+    }
+
+    private static void RunMo2InsideMo2Folder()
+    {
+        // This test requires running Synthesis inside MO2 AND from within MO2's folder structure.
+        // Set SYNTHESIS_MO2_MARKER_FOR_TESTING=1 and run from an MO2 mods folder to trigger.
+        throw new IOException(
+            "The process cannot access the file 'C:\\Modding\\MO2\\mods\\Synthesis\\somefile' because it is being used by another process.");
     }
 
     private static void RunReferencedModMissing(IPatcherState<ISkyrimMod, ISkyrimModGetter> state)

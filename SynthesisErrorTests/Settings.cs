@@ -10,6 +10,7 @@ public enum ErrorType
     DotNetRuntimeMissing,
     LibraryVersionMismatch,
     Mo2BuildError,
+    Mo2InsideMo2Folder,
     ReferencedModMissing,
     TooManyMasters,
 }
